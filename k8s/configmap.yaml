@@ -1,0 +1,13 @@
+apiVersion: v1
+data:
+  index.html: "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"UTF-8\">\n
+    \   <title>Hello World</title>\n\n    <style>\n\n        body{\n            background:#f4f4f4;\n
+    \           font-family:Arial,Helvetica,sans-serif;\n            text-align:center;\n
+    \           margin-top:100px;\n        }\n\n        h1{\n            color:#1565c0;\n
+    \           font-size:60px;\n        }\n\n        h2{\n            color:#333;\n
+    \       }\n\n        p{\n            font-size:20px;\n        }\n\n    </style>\n\n</head>\n\n<body>\n\n<h1>Hello
+    World</h1>\n\n<h2>Kubernetes Deployment Successful \U0001F389</h2>\n\n<p>Running
+    on k3s</p>\n\n<p>Automated using Ansible + GitHub Actions</p>\n\n</body>\n\n</html>\n"
+kind: ConfigMap
+metadata:
+  name: nginx-html

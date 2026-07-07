@@ -1,0 +1,5 @@
+*.log
+*.retry
+*.tmp
+.kube/
+.env

@@ -1,0 +1,48 @@
+---
+- name: Install k3s Single Node Cluster
+  hosts: k3s
+  become: yes
+
+  tasks:
+
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Install required packages
+      apt:
+        name:
+          - curl
+          - wget
+          - git
+        state: present
+
+    - name: Check if k3s is already installed
+      stat:
+        path: /usr/local/bin/k3s
+      register: k3s_binary
+
+    - name: Install latest stable k3s
+      shell: |
+        curl -sfL https://get.k3s.io | sh -
+      when: not k3s_binary.stat.exists
+
+    - name: Enable k3s service
+      systemd:
+        name: k3s
+        enabled: yes
+        state: started
+
+    - name: Wait for k3s to start
+      pause:
+        seconds: 30
+
+    - name: Verify node
+      command: kubectl get nodes
+      register: node_status
+      changed_when: false
+
+    - name: Display node status
+      debug:
+        var: node_status.stdout_lines
